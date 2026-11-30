@@ -1,3 +1,17 @@
+## [1.10.0](https://github.com/jhoblitt/conventions-claude/compare/v1.9.0...v1.10.0) (2026-11-30)
+
+### Features
+
+* **code-conventions:** add a Stop hook that checks a reply for bare mentions ([8b03a6f](https://github.com/jhoblitt/conventions-claude/commit/8b03a6f6a8950964d70da83468bfedd0c3610db8)), closes [#N](https://github.com/jhoblitt/conventions-claude/issues/N)
+
+### Documentation
+
+* state once that a hook binary fails open ([2af3908](https://github.com/jhoblitt/conventions-claude/commit/2af3908dac8d64fccd23aa3918fb209e46eff0e3))
+
+
+## What's Changed
+* feat(code-conventions): add a Stop hook that checks a reply for bare mentions by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/56
+
 ## [1.9.0](https://github.com/jhoblitt/conventions-claude/compare/v1.8.4...v1.9.0) (2026-11-02)
 
 ### Features
