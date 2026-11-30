@@ -7,10 +7,9 @@
 //	session-start  SessionStart -- inside a Go module, point the session at
 //	               the canon skill.
 //
-// It fails open: every error path is silent and the exit status is always 0,
-// because a hook that cannot do its job must not disturb the tool call or the
-// session it wraps. Nothing is logged either; a hook's stdout is a channel to
-// the model, not a place to complain.
+// It fails open as AGENTS.md, Plugin tools, sets for a hook binary: one that
+// cannot do its job must not disturb the tool call or the session it wraps. A
+// hook's stdout is a channel to the model, not a place to complain.
 //
 // The additionalContext it emits is shape-constrained rather than fenced: each
 // value is a literal or a field validated before use -- a .go path that was

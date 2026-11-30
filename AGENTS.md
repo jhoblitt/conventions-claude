@@ -173,7 +173,9 @@ bash "${CLAUDE_PLUGIN_ROOT}/tools/run.sh" <tool> [args...]
 
 The launcher fails loud — a non-zero exit is a real failure, never an empty
 result. A hook launcher (`hooks/*.sh`) is the one exception and fails open:
-a broken build must never brick the tool call or session it wraps.
+a broken build must never brick the tool call or session it wraps. The
+binary it builds fails open with it: every error path is silent, nothing is
+logged, and its exit status is always 0.
 
 Those launchers are the only shell a plugin ships to be run: a `.sh` file
 under a skill's directory is forbidden, so a program a skill carries —
