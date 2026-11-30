@@ -30,7 +30,8 @@ subsystem-prefixed commit title, the `Fixes:` and `Assisted-by:` trailers,
 the DCO sign-off, the bare bot command, the Jenkins and config-diff checks,
 the backport tracker, the reproduction bar — Ceph's instance wins, because
 it is written for this project. Everything the generic rule still governs —
-the draft-and-assign, the description's shape and length ceiling, the
+the draft-and-assign, the rebase onto the base branch's head before a
+push, the description's shape and length ceiling, the
 closing-keyword hazard, the comment gate and agent marker, what a bug report
 carries — is inherited unchanged.
 

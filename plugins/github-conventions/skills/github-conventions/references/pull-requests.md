@@ -1,6 +1,7 @@
 # Pull requests
 
-Owns a pull request's life after the commits exist: opening it, the
+Owns a pull request's life after the commits exist: opening it, the base
+its branch sits on at each push, the
 description, closing keywords in it and in its commits, the multi-PR
 campaign budget, watching CI, and posting to
 GitHub — the gate, the agent marker, and GitHub's private channel for a
@@ -12,9 +13,55 @@ rewrite proof — are `references/commits.md`.
 
 - The branch is a logical series before the push
   (`references/commits.md`, "Branch history").
+- It sits on its base branch's fetched head, built and tested there
+  ("The base branch" below).
 - `gh pr create --draft --assignee @me`: always a draft; assigned to its
   author, best-effort — a failed assignment (no permission) is skipped,
   not retried.
+
+## The base branch
+
+Before a push that opens or updates the user's own PR — the first push
+and every repush — the branch sits on the head of its base branch as
+fetched for that push, and has been built and tested there.
+`references/commits.md`, "The rewrite proof", says which rebase is never
+started, and where one of commits a PR already carries waits for the
+user instead: read it before starting one.
+
+- Fetch the base branch — the branch the PR merges into, or will, not
+  always the default branch — from the repository that owns it, never
+  from another repository's copy or a local branch of the same name.
+  That head is the one this push answers to: a base that moves again
+  during the build waits for the next push.
+- When the branch does not already sit on that head, rebase onto it.
+  Stop and report, pushing nothing, when the rebase leaves the branch no
+  commit of its own: the PR has nothing left to merge.
+- A base that is itself a branch of the same push — the lower layer of
+  a stack — is taken at its new local head instead, with
+  `git rebase --onto <its new head> <its old head>`, so the commits it
+  replaced are not replayed.
+- A stale base is never brought up to date by merging the base branch
+  into the PR's branch: that merge commit is no part of the change, and
+  a branch that carries it is no longer the logical series
+  `references/commits.md`, "Branch history", asks for. GitHub's "Update
+  branch" button and `gh pr update-branch` are not used either: each is
+  that merge by default, and its rebase form pushes a rebase nothing was
+  built on.
+- The rebase is a history rewrite: prove it as soon as it finishes
+  (`references/commits.md`, "The rewrite proof"), before the build that
+  a failed proof would waste. Only the push waits for the build.
+- The build, test code included, and the tests that exercise what the
+  branch changes run on the new base before the push. A rebase that
+  applies cleanly says nothing about them: a file the base gained is not
+  a conflict, and it can still call what the branch changes. When the
+  base has not moved, nothing is re-run on its account. A failure the
+  fetched base shows without the branch is the base's own: report it,
+  keep its fix out of the PR, and do not hold the push for it.
+- Where they cannot run, the report says so, and every use of each
+  declaration the branch changes — a signature, a type, a name — is
+  searched for across the rebased tree, the files the base gained
+  included (code-conventions' `references/navigation.md`, where that
+  plugin is installed).
 
 ## The description
 
@@ -161,7 +208,7 @@ including a "done" reply or a re-review ping, a feature request or a
 question as much as a bug report, and PRs the user authored. An issue's
 instruction comes after the user has seen its final text, every
 attachment, and the repository it goes to. Addressing feedback in code
-(edits, commits, pushes) needs no instruction. An ambiguous instruction
+(edits, commits, pushes) needs no such instruction. An ambiguous instruction
 ("respond to item B") is not authorization: it means "handle it in code"
 or "draft the reply for me" — ask which. Default to drafting the text in
 chat for the user to post.
