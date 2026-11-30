@@ -3,7 +3,7 @@
 # govulncheck (references/ci.md, "The gates").
 GOLANGCI_LINT_VERSION ?= v2.14.0
 # Module directories, relative to this file; a single-module repo uses ".".
-MODULES ?= plugins/github-conventions/tools plugins/go-conventions/tools plugins/go-conventions/hooks/goconv-hook
+MODULES ?= plugins/github-conventions/tools plugins/go-conventions/tools plugins/go-conventions/hooks/goconv-hook plugins/code-conventions/hooks/codeconv-hook
 GOBIN ?= $(shell go env GOPATH)/bin
 
 .DEFAULT_GOAL := help

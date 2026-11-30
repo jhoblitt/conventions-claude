@@ -22,7 +22,7 @@ REPO=conventions-claude
 MODULE=github.com/jhoblitt/conventions-claude
 CODEQL_LANGUAGES=go
 CODEQL_BUILD_MODE=autobuild
-MODULES="plugins/github-conventions/tools plugins/go-conventions/tools plugins/go-conventions/hooks/goconv-hook"
+MODULES="plugins/github-conventions/tools plugins/go-conventions/tools plugins/go-conventions/hooks/goconv-hook plugins/code-conventions/hooks/codeconv-hook"
 
 render() {
   sed -e "s|{{OWNER}}|$OWNER|g" \

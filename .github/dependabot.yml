@@ -12,6 +12,7 @@ updates:
       - /plugins/github-conventions/tools
       - /plugins/go-conventions/tools
       - /plugins/go-conventions/hooks/goconv-hook
+      - /plugins/code-conventions/hooks/codeconv-hook
     schedule:
       interval: weekly
     groups:
