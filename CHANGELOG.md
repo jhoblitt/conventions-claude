@@ -1,3 +1,19 @@
+## [1.11.0](https://github.com/jhoblitt/conventions-claude/compare/v1.10.0...v1.11.0) (2026-11-30)
+
+### Features
+
+* **github-conventions:** rebase onto the base branch before a push to a PR ([1a14292](https://github.com/jhoblitt/conventions-claude/commit/1a14292a260b88080d9eb5b1dffe2e5b9c45a11c))
+
+
+## What's Changed
+* chore(deps): bump the github-actions group across 1 directory with 6 updates by @dependabot[bot] in https://github.com/jhoblitt/conventions-claude/pull/54
+* chore(deps): bump the go-dependencies group across 2 directories with 3 updates by @dependabot[bot] in https://github.com/jhoblitt/conventions-claude/pull/57
+* feat(github-conventions): rebase onto the base branch before a push to a PR by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/58
+
+### Resolved issues
+
+* [#55](https://github.com/jhoblitt/conventions-claude/issues/55) github-conventions: a push that opens or updates a PR is not rebased onto the base branch's current head
+
 ## [1.10.0](https://github.com/jhoblitt/conventions-claude/compare/v1.9.0...v1.10.0) (2026-11-30)
 
 ### Features
