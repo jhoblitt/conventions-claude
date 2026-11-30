@@ -47,6 +47,7 @@ below this table apply to every trigger.
 | putting a security-vulnerability disclosure into a GitHub gist — its file set, naming, section order, and secret-by-default delivery | `references/disclosure-gists.md` |
 | writing or fixing a commit message, amending, squashing, rebasing, or otherwise rewriting a branch's history, or diagnosing a commitlint failure | `references/commits.md` |
 | opening or updating a PR, writing its description, or running a multi-PR campaign | `references/pull-requests.md` |
+| pushing a branch that opens or updates a PR, or bringing a PR's branch up to date with its base branch | `references/pull-requests.md`, "The base branch" |
 | naming an issue or PR in a PR title, PR description, or commit message, or about to merge a PR | `references/pull-requests.md`, "Closing keywords" |
 | watching CI after a push, or retrying a failed job | `references/pull-requests.md`, "Watching CI" |
 | about to post or reply to a GitHub comment, review, or issue, or to file an issue or a private vulnerability report | `references/pull-requests.md`, "Comments" |

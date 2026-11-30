@@ -4,7 +4,8 @@ Owns what a `ceph/ceph` pull request carries that a generic GitHub PR does
 not: the verbatim upstream checklist, the subsystem-prefixed commit title,
 the `Fixes:` tracker trailer, the DCO sign-off, the `Assisted-by:` trailer,
 and `Co-Authored-By:`. Runs under `SKILL.md`'s precedence and routing. The
-parts a Ceph PR inherits unchanged — draft-and-assign, the description's
+parts a Ceph PR inherits unchanged — draft-and-assign, the rebase onto the
+base branch's head before a push, the description's
 shape and length ceiling, the closing-keyword hazard, the comment gate and
 agent marker — are github-conventions' `references/pull-requests.md`, and
 the commit series itself, its "Conventional Commits" section aside, is
@@ -120,7 +121,8 @@ whose prohibitions — no agent `Signed-off-by:`, no assistant in a
   `git rebase --signoff --keep-base <upstream>/<branch>` on a branch of new
   commits only, which signs every commit it replays without moving the base.
 - A rewrite that folds agent-written content into a commit the human already
-  signed — a squashed fixup, an amend — carries their sign-off over content
+  signed — a squashed fixup, an amend, a conflict resolved in a rebase —
+  carries their sign-off over content
   they have not certified. The agent says so, and nothing is pushed until the
   human has reviewed that commit.
 - AI assistance is disclosed by an `Assisted-by:` trailer on each commit it
