@@ -72,10 +72,10 @@ is gopls; grep keeps the non-Go files.
 `hooks/hooks.json` registers two hooks, run through `hooks/goconv-hook.sh`
 and the stdlib-only binary it builds on first use (the carve-out is
 `references/cli.md`, "Hook and launcher binaries"). This section is the
-output spec the binary's package doc names. The binary fails open: every
-error path is silent, nothing is logged, and its exit status is always 0, so
-a hook that cannot do its job never disturbs the tool call or session it
-wraps. `GOCONV_HOOK=off` silences both hooks.
+output spec the binary's package doc names. The binary fails open, as the
+repository's `AGENTS.md`, "Plugin tools", sets, so a hook that cannot do its
+job never disturbs the tool call or session it wraps. `GOCONV_HOOK=off`
+silences both hooks.
 
 - PostToolUse on `Write|Edit` of a `.go` file: the file is formatted in
   place with `gofumpt -w` when gofumpt is on `PATH`, else `gofmt -w`. When

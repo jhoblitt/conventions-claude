@@ -64,6 +64,13 @@ index; it does not update the installed plugin.
 | --- | --- |
 | `code-conventions` | The canon for any language. Loads when you navigate unfamiliar code — a definition, its callers, a type, a file's diagnostics — write, review, or delete a comment, write or edit a README or other doc, report a defect or a vulnerability upstream or assemble its disclosure package, name a repository, pull request, merge request, or issue in a chat reply, or cite code by file and line in a spec, plan, registry entry, review finding, or PR description. |
 
+One hook comes with code-conventions: a reply that ends naming a pull
+request, merge request, or issue by number without a link is sent back once
+to be linked, which costs one more round trip. A reply with no `#` or `!`
+in front of a digit costs nothing — the launcher looks for one before it
+builds anything — and the hook fails open. `CODECONV_HOOK=off` turns it
+off.
+
 ### github-conventions
 
 | Skill | What it does |

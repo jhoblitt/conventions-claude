@@ -40,3 +40,4 @@ Read a reference when the work touches its trigger; skip the rest.
 | assembling or reviewing a security-vulnerability disclosure package — its severity estimate, reproduction, and proposed fix | `references/security-disclosures.md` |
 | naming a repository, pull request, merge request, or issue in a chat reply | `references/chat-links.md` |
 | citing code by file and line in a spec, plan, registry entry, review finding, or PR description | `references/code-citations.md` |
+| changing, debugging, or silencing the plugin's Stop hook | `references/hook.md` |

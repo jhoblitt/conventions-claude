@@ -80,7 +80,9 @@ jobs:
           find .github/scripts evals tests plugins -name '*.sh' -print0 | xargs -0 "$tmp/shellcheck"
 
       - name: Hook launcher contract
-        run: bash tests/goconv-hook-test.sh
+        run: |
+          bash tests/goconv-hook-test.sh
+          bash tests/codeconv-hook-test.sh
 
       - name: markdownlint
         run: npx --yes markdownlint-cli2@0.18.1
@@ -112,6 +114,7 @@ jobs:
           - plugins/github-conventions/tools
           - plugins/go-conventions/tools
           - plugins/go-conventions/hooks/goconv-hook
+          - plugins/code-conventions/hooks/codeconv-hook
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

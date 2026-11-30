@@ -24,7 +24,9 @@ Every rule has exactly one normative statement.
   under its `references/` own the rules that hold whatever the language or
   host is — code navigation, comments, bug reports, security-disclosure
   packages, chat links to repositories, pull or merge requests, and issues,
-  and code citations in durable documents.
+  and code citations in durable documents. A seventh, `references/hook.md`,
+  owns the contract of the plugin's Stop hook, which checks a reply against
+  the chat-links rule.
 - `plugins/go-conventions/skills/go-conventions/SKILL.md` owns the one rung
   the Go canon adds to that ladder and its routing table; each file under
   its `references/` owns one area. Where a Go rule touches repository
@@ -64,13 +66,16 @@ rule, bounded by this table: a rendering carries only what its row says.
 | `README.md`, workflow diagrams | the phases, modes, gates, and fan-out of each procedural skill, drawn from its `SKILL.md` |
 | `README.md`, interaction map | which skill hands off to which, and the go → github, go → code, ceph → github, and ceph → code dependencies |
 | `README.md`, Scope | what each procedural skill does unasked and what waits for the user's approval, drawn from its `SKILL.md` gates |
+| `README.md`, the hook paragraph under a plugin's skills table | what each of the plugin's hooks does and when it fires, what it costs a session it has nothing to do for and why, that it fails open, and how to turn it off |
 | `.claude-plugin/marketplace.json`, every `description` | the plugin names and the areas each covers |
 | `plugins/*/.claude-plugin/plugin.json`, `description` | the areas covered and the skill names |
 | `plugins/code-conventions/skills/code-conventions/SKILL.md`, "Precedence" | that this canon is the ladder's lowest rung, and that a more specific rule wins — so the plugin is correct when installed alone; the rungs themselves stay enumerated in github-conventions |
 | `plugins/github-conventions/skills/github-conventions/references/pull-requests.md`, "Posting requires an instruction" | for a filed issue, the condition code-conventions' `references/bug-reports.md` sets on filing a report — the user has seen its final text, every attachment, and where it goes — so github-conventions installed alone still gates one |
 | `plugins/*/skills/*/SKILL.md`, frontmatter `description` | triggering conditions only — never the procedure |
 | `plugins/*/agents/*.md`, frontmatter `description` | the agent's job in a line and how it is dispatched |
+| `plugins/*/hooks/hooks.json`, `description` | what the plugin's hooks do, when they fire, and what they cost everywhere else |
 | the SessionStart hook's `additionalContext` | the module path, the go directive, and the instruction to load the canon skill |
+| the Stop hook's block `reason` | the `#N` or `!N` of each bare mention it found, where `references/chat-links.md` is on disk, the instruction to read it and send the reply again with the mentions linked, and the way out when one of them, or all, cannot be |
 | a `templates/**/*.go` file's doc comments | what the rendered file does and the contract it keeps, for a reader in the target repository who has no plugin installed |
 | `templates/CLAUDE-pointer.md` | the install line and repo facts the plugin cannot know (module path, binary name, env prefix); no rule |
 | `templates/README.md`, Development section | the commit convention, the pin/actionlint reminder, and where the linter pin lives, stated as instructions to a contributor |
@@ -173,7 +178,9 @@ bash "${CLAUDE_PLUGIN_ROOT}/tools/run.sh" <tool> [args...]
 
 The launcher fails loud — a non-zero exit is a real failure, never an empty
 result. A hook launcher (`hooks/*.sh`) is the one exception and fails open:
-a broken build must never brick the tool call or session it wraps.
+a broken build must never brick the tool call or session it wraps. The
+binary it builds fails open with it: every error path is silent, nothing is
+logged, and its exit status is always 0.
 
 Those launchers are the only shell a plugin ships to be run: a `.sh` file
 under a skill's directory is forbidden, so a program a skill carries —
