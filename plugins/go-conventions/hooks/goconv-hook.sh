@@ -70,9 +70,9 @@ src="${CLAUDE_PLUGIN_ROOT:-}/hooks/goconv-hook"
 # version clone carries fresh mtimes, so the staleness check below rebuilds
 # after an update on its own.
 #
-# Which basename that directory must carry is the contract cited above; the
-# model runs hooks from its own shell, so CLAUDE_PLUGIN_DATA may hold ANOTHER
-# installed plugin's directory. The name is a literal here rather than parsed
+# Which basename that directory must carry is the contract cited above: a
+# shell this is run from by hand may hold ANOTHER installed plugin's directory
+# in CLAUDE_PLUGIN_DATA. The name is a literal here rather than parsed
 # out of .claude-plugin/plugin.json -- sed would silently pick author.name if
 # the keys were reordered.
 plugin=go-conventions

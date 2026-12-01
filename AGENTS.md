@@ -176,6 +176,14 @@ through the launcher, which builds it on first use:
 bash "${CLAUDE_PLUGIN_ROOT}/tools/run.sh" <tool> [args...]
 ```
 
+The launcher takes the plugin root from its own location, never from the
+environment, and exports it to the tool as `CLAUDE_PLUGIN_ROOT`, the variable
+a tool finds its plugin's files through. Claude Code substitutes
+`${CLAUDE_PLUGIN_ROOT}` into a skill's text as it loads it and exports
+nothing to the shell the command then runs in, so there the variable is
+unset, or is whatever that shell inherited. A hook launcher reads the
+variable instead: the harness runs a hook command with it exported.
+
 The launcher fails loud — a non-zero exit is a real failure, never an empty
 result. A hook launcher (`hooks/*.sh`) is the one exception and fails open:
 a broken build must never brick the tool call or session it wraps. The
