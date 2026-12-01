@@ -69,8 +69,10 @@ if [ -f "$CASE_DIR/allowed-tools" ]; then
 	while IFS= read -r tool; do
 		[ -n "$tool" ] && ALLOWED_TOOLS+=("$tool")
 	done < "$CASE_DIR/allowed-tools"
-	# tools/run.sh dies when CLAUDE_PLUGIN_ROOT is unset; the checkout under
-	# test is the canon this run exists to exercise.
+	# A subject reads this checkout's SKILL.md as a file, so the
+	# ${CLAUDE_PLUGIN_ROOT} in a launcher's command line reaches its shell
+	# unsubstituted; the checkout under test is the canon this run exists
+	# to exercise.
 	export CLAUDE_PLUGIN_ROOT="$PLUGIN_ROOT"
 fi
 

@@ -3,8 +3,8 @@
 #
 #   run.sh <tool> [args...]
 #
-# The launcher contract -- fail-loud, and which variable selects the binary
-# cache -- is AGENTS.md, Plugin tools.
+# The launcher contract -- fail-loud, the plugin root, the binary cache -- is
+# AGENTS.md, Plugin tools.
 # Unlike a hook launcher, which must get out of the way when it cannot build,
 # every failure path here prints to stderr and exits non-zero.
 #
@@ -21,8 +21,11 @@ die() {
 tool=$1
 shift
 
-src="${CLAUDE_PLUGIN_ROOT:-}/tools"
-[ -n "${CLAUDE_PLUGIN_ROOT:-}" ] || die "CLAUDE_PLUGIN_ROOT is unset"
+# Where the root comes from, and why not the environment, is the contract
+# cited above.
+root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P) ||
+  die "cannot resolve the plugin root from ${BASH_SOURCE[0]}"
+src="$root/tools"
 [ -d "$src/cmd/$tool" ] || die "unknown tool '$tool' (no $src/cmd/$tool)"
 
 # Binaries live in the per-plugin data directory, never in CLAUDE_PLUGIN_ROOT:
@@ -122,4 +125,7 @@ if stale; then
   fi
 fi
 
+# Overrides whatever the caller's shell held; why the tool is handed the root
+# is the contract cited above.
+export CLAUDE_PLUGIN_ROOT="$root"
 exec "$bin" "$@"
