@@ -1,3 +1,17 @@
+## [1.11.1](https://github.com/jhoblitt/conventions-claude/compare/v1.11.0...v1.11.1) (2026-12-01)
+
+### Bug Fixes
+
+* resolve a tool launcher's plugin root from its own location ([dd332f2](https://github.com/jhoblitt/conventions-claude/commit/dd332f2b36ecf8534179eb5a8c81de8853757c16))
+
+
+## What's Changed
+* fix: resolve a tool launcher's plugin root from its own location by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/61
+
+### Resolved issues
+
+* [#59](https://github.com/jhoblitt/conventions-claude/issues/59) github-conventions, go-conventions: tools/run.sh exits 127 with "CLAUDE_PLUGIN_ROOT is unset" when run as the skills invoke it
+
 ## [1.11.0](https://github.com/jhoblitt/conventions-claude/compare/v1.10.0...v1.11.0) (2026-11-30)
 
 ### Features
