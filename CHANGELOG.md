@@ -1,3 +1,13 @@
+## [1.12.1](https://github.com/jhoblitt/conventions-claude/compare/v1.12.0...v1.12.1) (2026-12-07)
+
+### Bug Fixes
+
+* build the plugins' Go launchers with GOWORK=off ([fad1ae2](https://github.com/jhoblitt/conventions-claude/commit/fad1ae288c7fcc5da564a792e36eccfebbd58910)), closes [jhoblitt/rook-claude#183](https://github.com/jhoblitt/rook-claude/issues/183)
+
+
+## What's Changed
+* fix: build the plugins' Go launchers with GOWORK=off by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/65
+
 ## [1.12.0](https://github.com/jhoblitt/conventions-claude/compare/v1.11.1...v1.12.0) (2026-12-07)
 
 ### Features
