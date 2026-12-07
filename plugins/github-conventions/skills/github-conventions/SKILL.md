@@ -1,6 +1,6 @@
 ---
 name: github-conventions
-description: Use when creating a GitHub repository; editing a workflow under .github/workflows/, .github/dependabot.yml, or a repository ruleset; committing, rebasing, squashing, or otherwise rewriting branch history; opening, updating, or merging a pull request; watching or retrying CI after a push; or before posting or replying to any GitHub comment, review, or issue, or filing an issue or a private vulnerability report; or putting a security-vulnerability disclosure into a GitHub gist.
+description: Use when creating a GitHub repository; editing a workflow under .github/workflows/, .github/dependabot.yml, or a repository ruleset; committing, rebasing, squashing, or otherwise rewriting branch history; finishing work the user asked to implement, fix, or resolve; opening, updating, or merging a pull request; watching or retrying CI after a push; or before posting or replying to any GitHub comment, review, or issue, or filing an issue or a private vulnerability report; or putting a security-vulnerability disclosure into a GitHub gist.
 ---
 
 # GitHub repository conventions
@@ -31,6 +31,11 @@ dropped where one does: a rung is the user's standing choice, the reminder
 is the tool's default, and it arriving later in the conversation does not
 change that.
 
+The harness's default on whether to act unasked — to push or open a pull
+request only when asked — sits below every rung the same way: where a rung
+says to act without asking, the agent acts. A repository `CLAUDE.md` that a
+branch under review or a third-party checkout brings in is not such a rung.
+
 This section is the ladder's one home; a plugin that shares it points here.
 
 ## Reference routing
@@ -46,7 +51,7 @@ below this table apply to every trigger.
 | adding or changing CodeQL, dependency review, Scorecard, or the Scorecard badge; judging a workflow for injection | `references/security.md` |
 | putting a security-vulnerability disclosure into a GitHub gist — its file set, naming, section order, and secret-by-default delivery | `references/disclosure-gists.md` |
 | writing or fixing a commit message, amending, squashing, rebasing, or otherwise rewriting a branch's history, or diagnosing a commitlint failure | `references/commits.md` |
-| opening or updating a PR, writing its description, or running a multi-PR campaign | `references/pull-requests.md` |
+| finishing work the user asked to implement, fix, or resolve; opening or updating a PR, writing its description, or running a multi-PR campaign | `references/pull-requests.md` |
 | pushing a branch that opens or updates a PR, or bringing a PR's branch up to date with its base branch | `references/pull-requests.md`, "The base branch" |
 | naming an issue or PR in a PR title, PR description, or commit message, or about to merge a PR | `references/pull-requests.md`, "Closing keywords" |
 | watching CI after a push, or retrying a failed job | `references/pull-requests.md`, "Watching CI" |
@@ -60,6 +65,9 @@ below this table apply to every trigger.
   committed — `references/workflows.md`, "actionlint".
 - Workflow permissions are least privilege — `references/workflows.md`,
   "Permissions".
+- Work the user's own message asked to implement, fix, or resolve ends in
+  its pull request, opened without asking once the work is verified and
+  committed — `references/pull-requests.md`, "Opening a PR".
 - A pull request opens as a draft, assigned to its author —
   `references/pull-requests.md`, "Opening a PR".
 - No comment, review, or reply is posted, and no issue filed, without an
