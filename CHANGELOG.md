@@ -1,3 +1,13 @@
+## [1.12.0](https://github.com/jhoblitt/conventions-claude/compare/v1.11.1...v1.12.0) (2026-12-07)
+
+### Features
+
+* **github-conventions:** open the PR for requested work without asking ([b23ae63](https://github.com/jhoblitt/conventions-claude/commit/b23ae63b189c173560137de4c220c4908f905f6a))
+
+
+## What's Changed
+* feat(github-conventions): open the PR for requested work without asking by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/64
+
 ## [1.11.1](https://github.com/jhoblitt/conventions-claude/compare/v1.11.0...v1.11.1) (2026-12-01)
 
 ### Bug Fixes
