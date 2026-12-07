@@ -107,7 +107,8 @@ build() {
     [ -z "$(find "$marker" -mmin +60 -print 2>/dev/null)" ]; then
     return 1
   fi
-  if (cd "$src" && go build -o "$bin.tmp.$$" .) >/dev/null 2>&1 &&
+  # Why GOWORK=off, and why on this command alone: AGENTS.md, Plugin tools.
+  if (cd "$src" && GOWORK=off go build -o "$bin.tmp.$$" .) >/dev/null 2>&1 &&
     mv -f "$bin.tmp.$$" "$bin" 2>/dev/null; then
     rm -f "$marker"
     return 0

@@ -97,7 +97,8 @@ stale() {
 build() {
   local sfp bfp
   sfp=$(srcsum) || sfp=
-  if (cd "$src" && go build -o "$bin.tmp.$$" "./cmd/$tool") && mv -f "$bin.tmp.$$" "$bin"; then
+  # Why GOWORK=off, and why on this command alone: AGENTS.md, Plugin tools.
+  if (cd "$src" && GOWORK=off go build -o "$bin.tmp.$$" "./cmd/$tool") && mv -f "$bin.tmp.$$" "$bin"; then
     if [ -n "$sfp" ] && bfp=$(binsum) &&
       printf '%s\n' "$sfp $bfp" >"$bin.fp.tmp.$$" 2>/dev/null; then
       mv -f "$bin.fp.tmp.$$" "$bin.fp" 2>/dev/null || rm -f "$bin.fp.tmp.$$" "$bin.fp"
@@ -117,11 +118,11 @@ if stale; then
     exec 9>"$bin.lock" || die "cannot open build lock"
     flock 9 || die "cannot take build lock"
     if stale; then
-      build || die "build failed for '$tool' (run: cd $src && go build ./cmd/$tool)"
+      build || die "build failed for '$tool' (run: cd $src && GOWORK=off go build ./cmd/$tool)"
     fi
     exec 9>&-
   else
-    build || die "build failed for '$tool' (run: cd $src && go build ./cmd/$tool)"
+    build || die "build failed for '$tool' (run: cd $src && GOWORK=off go build ./cmd/$tool)"
   fi
 fi
 

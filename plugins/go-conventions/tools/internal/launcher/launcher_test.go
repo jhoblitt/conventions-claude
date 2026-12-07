@@ -135,6 +135,21 @@ var _ = Describe("the tools launcher", func() {
 		Expect(got.stdout).To(ContainSubstring("example.com/tiny"))
 	})
 
+	// A CI harness that checks plugins out inside the repository under review
+	// puts them below that repository's go.work, which lists none of their
+	// modules; go obeyed it, and no tool built.
+	It("builds below a go.work that does not list its module", func(ctx SpecContext) {
+		workspace := GinkgoT().TempDir()
+		Expect(os.WriteFile(filepath.Join(workspace, "go.work"), []byte("go 1.24\n"), 0o600)).To(Succeed())
+		tools := filepath.Join(workspace, "plugin", "tools")
+		Expect(os.CopyFS(tools, os.DirFS(filepath.Dir(script)))).To(Succeed())
+
+		got := launch(ctx, filepath.Join(tools, "run.sh"), GinkgoT().TempDir(), environment("GOWORK="),
+			tool, "--help")
+
+		Expect(got.code).To(Equal(0), "stderr: %s", got.stderr)
+	})
+
 	It("exits 127 naming a tool it does not ship", func(ctx SpecContext) {
 		got := launch(ctx, script, GinkgoT().TempDir(), environment(), "no-such-tool")
 

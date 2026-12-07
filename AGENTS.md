@@ -203,6 +203,15 @@ tools launcher stamps a checksum of the sources it built from and rebuilds
 when it no longer matches; a hook launcher, which must stay small enough to
 read at a glance, rebuilds on a source mtime newer than the binary.
 
+Every launcher builds with `GOWORK=off`. Each tools and hook directory is a
+module of its own, but `go` obeys any `go.work` above the directory it runs
+in, and one that does not list the module fails the build. That happens when
+a CI harness checks plugins out inside the repository under review and that
+repository has a root `go.work`. The setting rides on the `go build` command
+alone, never exported, so the binary the launcher runs inherits the caller's
+environment: a tool or hook that ever runs `go` in the user's project must
+see that project's workspace, not the launcher's setting.
+
 Tool modules follow the Go canon they ship (cobra, log/slog, Ginkgo, the
 house lint config found by walking up to the repo root). Hook binaries are
 the stated carve-out: stdlib only, so the first build works offline.
