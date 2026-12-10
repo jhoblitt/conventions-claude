@@ -1,3 +1,13 @@
+## [1.14.0](https://github.com/jhoblitt/conventions-claude/compare/v1.13.0...v1.14.0) (2026-12-10)
+
+### Features
+
+* **github-conventions:** require and audit the repository's About description ([6e88710](https://github.com/jhoblitt/conventions-claude/commit/6e88710c5b6d93bebdda0abe1aa48ebe8f03fecb))
+
+
+## What's Changed
+* feat(github-conventions): require and audit the repository's About description by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/67
+
 ## [1.13.0](https://github.com/jhoblitt/conventions-claude/compare/v1.12.1...v1.13.0) (2026-12-10)
 
 ### Features
