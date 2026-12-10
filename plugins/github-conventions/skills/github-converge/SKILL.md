@@ -1,6 +1,6 @@
 ---
 name: github-converge
-description: Use when bringing an existing GitHub repository up to the github-conventions canon; auditing a repository's workflow hygiene, Dependabot, security workflows, commitlint, license, branch ruleset, or delete-branch-on-merge setting; or asked what a repository is missing to match our conventions.
+description: Use when bringing an existing GitHub repository up to the github-conventions canon; auditing a repository's workflow hygiene, Dependabot, security workflows, commitlint, license, branch ruleset, delete-branch-on-merge setting, or About description; or asked what a repository is missing to match our conventions.
 ---
 
 # Converge a repository on the github-conventions canon
@@ -50,7 +50,9 @@ output contract. Except where named as this skill's, `references/<file>` and
    Show the exact commands, in one message — for the ruleset, the `gh api`
    line of `references/new-repo.md`, "Creation", step 2, with `--input` at
    `${CLAUDE_PLUGIN_ROOT}/skills/github-conventions/templates/ruleset.json`;
-   for `delete-branch-on-merge`, the `gh repo edit` line of that same step.
+   for `delete-branch-on-merge`, the `gh repo edit` line of that same step;
+   for `description`, the `gh repo edit` line of `references/new-repo.md`,
+   "Description", with the line drafted as that section sets out.
    **Gate — each command is approved.** Run one only once that exact command
    line, as shown, is approved in this session; a general go-ahead, a
    different command's approval, or an earlier session's is not that. The

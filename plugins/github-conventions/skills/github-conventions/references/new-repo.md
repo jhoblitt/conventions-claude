@@ -1,7 +1,7 @@
 # New repository
 
-Owns creating a repository: the visibility input, the `gh repo create` form,
-the ruleset, the merge-time setting, populating through a pull request,
+Owns creating a repository: the visibility input, the About description,
+the `gh repo create` form, the ruleset, the merge-time setting, populating through a pull request,
 LICENSE, the README skeleton, and which template lands where. Runs under
 `SKILL.md`'s precedence and routing. `github-new-repo` is the skill that
 executes it. The contents of the files it lands are owned elsewhere:
@@ -14,9 +14,22 @@ commitlint by `references/commits.md`.
 `--public` or `--private` is a required input. Ask when it was not given;
 never default it.
 
+## Description
+
+`--description` is the repository's About line: one sentence on what the
+repository is, drafted from the project — the subject of the README's
+`{{DESCRIPTION}}`, cut to a line. It is set when the repository is
+created, because an empty About leaves the repository's page, and every
+listing and search result that shows it, saying nothing about what it is.
+Ask when the project gives too little to draft it from. The line holds no
+`"`, `` ` ``, `$`, or `\`, so the double-quoted `--description` passes it
+to `gh` exactly as it was approved. A repository that already exists
+gets the line through `gh repo edit <owner>/<repo> --description "<line>"`.
+
 ## Creation
 
-1. `gh repo create <owner>/<repo> --public|--private` and nothing else: no
+1. `gh repo create <owner>/<repo> --public|--private --description "<line>"`
+   and nothing else: no
    `--add-readme`, `--license`, or `--gitignore`, no `--source`/`--push`.
    The repository starts empty.
 2. Apply the ruleset and set the merge-time behavior, naming the

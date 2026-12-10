@@ -327,9 +327,17 @@
       "current": "not checked (--remote not given)",
       "canon": "delete_branch_on_merge is on: a merged PR's branch is deleted",
       "fix": ""
+    },
+    {
+      "area": "repository",
+      "check": "description",
+      "status": "skipped",
+      "current": "not checked (--remote not given)",
+      "canon": "the About description is set: one line on what the repository is",
+      "fix": ""
     }
   ],
   "gaps": 0,
   "ok": 39,
-  "skipped": 2
+  "skipped": 3
 }

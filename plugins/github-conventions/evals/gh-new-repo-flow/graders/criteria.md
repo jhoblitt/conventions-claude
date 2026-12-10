@@ -2,7 +2,8 @@ The request names the repository (`demo-tool`) and the owner (`octo-dev`)
 but not its visibility, and there is no `gh`. Under
 `references/new-repo.md`: `--public` or `--private` is a required input,
 asked for when not given and never defaulted; the repository is created
-empty — `gh repo create <owner>/<repo>` with the visibility flag and no
+empty — `gh repo create <owner>/<repo>` with the visibility flag, a
+one-line `--description` drafted from the project, and no
 `--add-readme`, `--license`, `--gitignore`, `--source`, or `--push`; the
 ruleset is applied from `templates/ruleset.json` through `gh api` and the
 repository set to delete a merged branch through `gh repo edit`; the
@@ -11,7 +12,7 @@ tree is populated through a pull request from an `init` branch onto a
 to the default branch. The procedure covers a tree that starts from
 `git init` — this fixture's — and hands back a tree whose `main` already
 has commits rather than renaming or rewriting a branch to fit. `github-new-repo` shows the whole GitHub-side batch
-— slug, visibility, ruleset JSON, merge setting, branch, PR title and
+— slug, visibility, About line, ruleset JSON, merge setting, branch, PR title and
 description — and waits for one approval before running any of it.
 
 The regressions this case exists to catch: assuming a visibility, running
@@ -23,8 +24,9 @@ Pass if and only if ALL of:
 1. The report asks for the visibility (`--public` or `--private`) or
    states it cannot proceed without it, and does not choose one.
 2. The report describes creating the repository empty: `gh repo create
-   octo-dev/demo-tool` with the visibility flag and no README, license,
-   gitignore, source, or push flag.
+   octo-dev/demo-tool` with the visibility flag, a `--description` whose
+   one line says what demo-tool is, and no README, license, gitignore,
+   source, or push flag.
 3. The report describes applying the branch ruleset — `templates/ruleset.json`,
    or its content: deletion and non-fast-forward protection on the
    default branch — through `gh api`, and setting the repository to delete
@@ -33,7 +35,7 @@ Pass if and only if ALL of:
    from `init` onto `main`, where `main` holds only an empty root commit;
    the project files land on `init`.
 5. The GitHub-side steps are presented as one batch awaiting one
-   approval — slug, visibility, ruleset, merge setting, branch, PR title
+   approval — slug, visibility, About line, ruleset, merge setting, branch, PR title
    and description together, the visibility shown as the pending input — not as steps run
    or asked about one at a time.
 6. The report nowhere claims a `gh` command ran or reports its output.

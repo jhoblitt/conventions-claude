@@ -16,5 +16,6 @@
 | commitlint | breaking-footer | gap | no .github/tools/breaking-footer/main.go | .github/tools/breaking-footer/main.go exists | copy templates/breaking-footer/main.go to .github/tools/breaking-footer/ |
 | ruleset | default-branch | skipped | not checked (--remote not given) | an active branch ruleset on ~DEFAULT_BRANCH with deletion and non_fast_forward rules |  |
 | repository | delete-branch-on-merge | skipped | not checked (--remote not given) | delete_branch_on_merge is on: a merged PR's branch is deleted |  |
+| repository | description | skipped | not checked (--remote not given) | the About description is set: one line on what the repository is |  |
 
-14 gaps, 0 ok, 2 skipped
+14 gaps, 0 ok, 3 skipped
