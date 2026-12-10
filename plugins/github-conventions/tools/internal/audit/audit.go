@@ -77,7 +77,8 @@ func Run(ctx context.Context, opts Options) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	rows = append(rows, rulesetRow(ctx, opts), repositoryRow(ctx, opts))
+	rows = append(rows, rulesetRow(ctx, opts))
+	rows = append(rows, repositoryRows(ctx, opts)...)
 
 	report := Report{Rows: rows}
 	for _, row := range rows {

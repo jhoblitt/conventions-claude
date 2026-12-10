@@ -5,9 +5,9 @@ description: Use when creating a new GitHub repository, publishing a local proje
 
 # Create a GitHub repository
 
-Every rule this procedure applies — visibility, the empty repository, the
-ruleset and merge setting, populating through a pull request, what lands
-where — and the precedence ladder it runs under live in the canon skill,
+Every rule this procedure applies — visibility, the About description,
+the empty repository, the ruleset and merge setting, populating through a
+pull request, what lands where — and the precedence ladder it runs under live in the canon skill,
 `${CLAUDE_PLUGIN_ROOT}/skills/github-conventions/SKILL.md` with its
 `references/` and `templates/`, and are not repeated here; this file only
 sequences them. A `references/<file>` or `templates/<file>` path below is
@@ -31,7 +31,8 @@ Ask for each of these that was not given; never assume one:
 - The CodeQL language for `{{CODEQL_LANGUAGES}}`, or that the repository
   has no language CodeQL supports (`references/security.md`, "CodeQL").
 
-`{{DESCRIPTION}}` is drafted from the project. Every placeholder, and the
+`{{DESCRIPTION}}` and the About line (`references/new-repo.md`,
+"Description") are drafted from the project. Every placeholder, and the
 `{{CI_WORKFLOW}}` value for a repository with no CI workflow of its own,
 is `references/workflows.md`, "Template placeholders".
 
@@ -53,8 +54,8 @@ is `references/workflows.md`, "Template placeholders".
    (`references/commits.md`) — everything the tree carries, including the
    files a language plugin's scaffold rendered and left uncommitted for
    this step.
-2. **Show the batch — Gate: one approval.** In one message: the slug and
-   visibility; the ruleset JSON, `templates/ruleset.json` verbatim; the
+2. **Show the batch — Gate: one approval.** In one message: the slug,
+   visibility, and About line; the ruleset JSON, `templates/ruleset.json` verbatim; the
    merge setting, the `gh repo edit` line of `references/new-repo.md`,
    "Creation", step 2; the branch, `init` onto `main`; the PR title and
    description, drafted per `references/pull-requests.md`, "The
@@ -62,8 +63,9 @@ is `references/workflows.md`, "Template placeholders".
    as a whole; a change to any item re-shows the batch.
 3. **Execute**, in the canon's order (`references/new-repo.md`,
    "Creation"), stopping at the first failure:
-   1. `gh repo create <owner>/<name> --public` or `--private`, and nothing
-      else on the line.
+   1. The `gh repo create` line of `references/new-repo.md`,
+      "Creation", step 1, with the visibility and About line approved in
+      step 2.
    2. The ruleset: the `gh api` line of `references/new-repo.md`,
       "Creation", step 2, with `--input` at
       `${CLAUDE_PLUGIN_ROOT}/skills/github-conventions/templates/ruleset.json`.

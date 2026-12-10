@@ -45,14 +45,14 @@ var _ = Describe("the delete-branch-on-merge check", func() {
 		Expect(lookup.RepositoryCallCount()).To(Equal(0))
 	})
 
-	It("renders last, after the ruleset row", func(ctx SpecContext) {
+	It("renders after the ruleset row, before the description row", func(ctx SpecContext) {
 		report, err := audit.Run(ctx, audit.Options{Dir: dir, Lookup: lookup})
 		Expect(err).NotTo(HaveOccurred())
 
-		last := report.Rows[len(report.Rows)-1]
-		Expect(last.Area).To(Equal("repository"))
-		Expect(last.Check).To(Equal("delete-branch-on-merge"))
-		Expect(report.Rows[len(report.Rows)-2].Area).To(Equal("ruleset"))
+		n := len(report.Rows)
+		Expect(report.Rows[n-3].Area).To(Equal("ruleset"))
+		Expect(report.Rows[n-2].Check).To(Equal("delete-branch-on-merge"))
+		Expect(report.Rows[n-1].Check).To(Equal("description"))
 	})
 
 	It("passes when a merged branch is deleted", func(ctx SpecContext) {

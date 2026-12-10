@@ -125,12 +125,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["Collect inputs:<br/>slug, visibility, README text,<br/>CodeQL language"] --> B["Prepare the tree on init<br/>from git init -b main"]
+  A["Collect inputs:<br/>slug, visibility, README text,<br/>CodeQL language;<br/>draft the About line"] --> B["Prepare the tree on init<br/>from git init -b main"]
   B --> C{"main already has commits?"}
   C -- yes --> D["Hand back to the user, create nothing"]
   C -- no --> E["Show the whole batch"]
   E --> F{"User approves once"}
-  F --> G["gh repo create, ruleset,<br/>delete-branch-on-merge,<br/>push main, push init,<br/>draft PR, CI watcher"]
+  F --> G["gh repo create with description,<br/>ruleset, delete-branch-on-merge,<br/>push main, push init,<br/>draft PR, CI watcher"]
   G --> H["Report the repository and PR URLs"]
 ```
 
