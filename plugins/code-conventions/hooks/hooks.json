@@ -1,5 +1,5 @@
 {
-  "description": "Sends a finished reply back once when it names a pull request, merge request, or issue by number without a link.",
+  "description": "Sends a finished reply back once when it names a pull request, merge request, or issue by number, a security advisory, or a commit without a link.",
   "hooks": {
     "Stop": [
       {"hooks": [{"type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/codeconv-hook.sh\" stop", "timeout": 30}]}

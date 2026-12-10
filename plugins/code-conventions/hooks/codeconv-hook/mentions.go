@@ -27,22 +27,116 @@ var (
 	mentionRE = regexp.MustCompile(
 		`(?:^|[^A-Za-z0-9_&#\[])` +
 			`(?:[A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-]+)+([#!][1-9][0-9]{0,6})|([#!][1-9][0-9]{1,6}))\b`)
+
+	// A number named by a word instead of a sigil. It takes the two digits a
+	// bare `#N` does, and for the same reason: a plan numbers the pull
+	// requests it will open, and a review its findings as issues. The
+	// abbreviations are upper case only, so `Mr 42` stays a name.
+	wordMentionRE = regexp.MustCompile(
+		`(?:^|[^A-Za-z0-9_\[])(PR|MR|[Pp]ull request|[Mm]erge request|[Ii]ssue) +([1-9][0-9]{1,6})\b`)
+
+	// GitHub draws advisory ids from this alphabet, which leaves out the
+	// characters that read alike.
+	advisoryRE = regexp.MustCompile(
+		`(?:^|[^A-Za-z0-9_\-/\[])(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})\b`)
+
+	// Seven is the shortest abbreviation git prints, forty a full SHA-1. RE2
+	// cannot test what touches the run, so commitAt does.
+	commitRE = regexp.MustCompile(`\b[0-9a-f]{7,40}\b`)
 )
 
-// bareMentions returns the number — `#N` or `!N` — of each pull request,
-// merge request, and issue mention in a Markdown reply that is not a link,
-// in order of first appearance and without repeats.
-func bareMentions(reply string) []string {
+type mention struct {
+	at     int
+	text   string
+	commit bool
+}
+
+// bareMentions returns each mention of a pull request, merge request, issue,
+// security advisory, or commit in a Markdown reply that is not a link, in
+// order of first appearance and without repeats. A pull request, merge
+// request, or issue comes back as its sigil and number — `#N`, `!N` — or as
+// its word and number, `PR N`; an advisory or a commit as its id.
+func bareMentions(reply string) []mention {
 	text := linkedRE.ReplaceAllLiteralString(maskCodeSpans(maskFences(reply)), " ")
 
-	var numbers []string
-	for _, m := range mentionRE.FindAllStringSubmatch(text, -1) {
-		number := m[1] + m[2]
-		if !slices.Contains(numbers, number) {
-			numbers = append(numbers, number)
+	var found []mention
+	for _, m := range mentionRE.FindAllStringSubmatchIndex(text, -1) {
+		found = append(found, capture(text, m, 1), capture(text, m, 2))
+	}
+	for _, m := range wordMentionRE.FindAllStringSubmatchIndex(text, -1) {
+		word, number := capture(text, m, 1), capture(text, m, 2)
+		found = append(found, mention{at: word.at, text: word.text + " " + number.text})
+	}
+	for _, m := range advisoryRE.FindAllStringSubmatchIndex(text, -1) {
+		found = append(found, capture(text, m, 1))
+	}
+	for _, m := range commitRE.FindAllStringIndex(text, -1) {
+		if commitAt(text, m[0], m[1]) {
+			found = append(found, mention{at: m[0], text: text[m[0]:m[1]], commit: true})
 		}
 	}
-	return numbers
+
+	slices.SortStableFunc(found, func(a, b mention) int { return a.at - b.at })
+
+	var mentions []mention
+	for _, m := range found {
+		if m.text != "" && !slices.ContainsFunc(mentions, func(n mention) bool { return n.text == m.text }) {
+			mentions = append(mentions, m)
+		}
+	}
+	return mentions
+}
+
+func texts(mentions []mention) []string {
+	out := make([]string, len(mentions))
+	for i, m := range mentions {
+		out[i] = m.text
+	}
+	return out
+}
+
+// capture returns the text of submatch group n of the match m, and where it
+// starts; the zero mention when the group took no part in the match.
+func capture(text string, m []int, n int) mention {
+	if m[2*n] < 0 {
+		return mention{}
+	}
+	return mention{at: m[2*n], text: text[m[2*n]:m[2*n+1]]}
+}
+
+// commitAt reports whether the hex run text[start:end] reads as a commit.
+// It must mix digits and letters: digits alone are a number, letters alone a
+// word such as `defaced`. Nothing touching it may make it part of something
+// longer — a UUID, a pseudo-version, a path, a `sha256:` digest, a label
+// value after `=`, a pin after `@`, a color after `#`, a file name or a
+// version joined to it by a `.`.
+func commitAt(text string, start, end int) bool {
+	run := text[start:end]
+	if !strings.ContainsAny(run, "0123456789") || !strings.ContainsAny(run, "abcdef") {
+		return false
+	}
+	if start > 0 {
+		switch before := text[start-1]; {
+		case strings.IndexByte("-/:=@#&[", before) >= 0:
+			return false
+		case before == '.' && start > 1 && isAlnum(text[start-2]):
+			return false
+		}
+	}
+	if end == len(text) {
+		return true
+	}
+	switch text[end] {
+	case '-', '/', '@':
+		return false
+	case '.':
+		return end+1 == len(text) || !isAlnum(text[end+1])
+	}
+	return true
+}
+
+func isAlnum(c byte) bool {
+	return c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'
 }
 
 // maskFences blanks every fenced code block, its fence lines included. An
