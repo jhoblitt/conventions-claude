@@ -1,3 +1,13 @@
+## [1.13.0](https://github.com/jhoblitt/conventions-claude/compare/v1.12.1...v1.13.0) (2026-12-10)
+
+### Features
+
+* **code-conventions:** link advisories, commits, and worded PR mentions ([ada210a](https://github.com/jhoblitt/conventions-claude/commit/ada210a47d3f9f59094a2eaafa524fc4634b92d6)), closes [#N](https://github.com/jhoblitt/conventions-claude/issues/N) [#N](https://github.com/jhoblitt/conventions-claude/issues/N)
+
+
+## What's Changed
+* feat(code-conventions): link advisories, commits, and worded PR mentions by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/66
+
 ## [1.12.1](https://github.com/jhoblitt/conventions-claude/compare/v1.12.0...v1.12.1) (2026-12-07)
 
 ### Bug Fixes
