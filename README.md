@@ -10,7 +10,8 @@ released, **github-conventions**, the canon for how a GitHub repository is
 created, kept hygienic, and worked on through commits and pull requests,
 **code-conventions**, the rules that hold whatever the language or host is —
 code navigation, comments, bug reports, chat links to repositories, pull
-or merge requests, and issues, and code citations in durable documents, and
+or merge requests, issues, security advisories, and commits, and code
+citations in durable documents, and
 **ceph-conventions**, the canon for contributing to `ceph/ceph` and
 `tracker.ceph.com` — the upstream PR checklist, commit titles, DCO, `Fixes`,
 and `Assisted-by` trailers, the config-diff and Jenkins checks,
@@ -62,14 +63,16 @@ index; it does not update the installed plugin.
 
 | Skill | What it does |
 | --- | --- |
-| `code-conventions` | The canon for any language. Loads when you navigate unfamiliar code — a definition, its callers, a type, a file's diagnostics — write, review, or delete a comment, write or edit a README or other doc, report a defect or a vulnerability upstream or assemble its disclosure package, name a repository, pull request, merge request, or issue in a chat reply, or cite code by file and line in a spec, plan, registry entry, review finding, or PR description. |
+| `code-conventions` | The canon for any language. Loads when you navigate unfamiliar code — a definition, its callers, a type, a file's diagnostics — write, review, or delete a comment, write or edit a README or other doc, report a defect or a vulnerability upstream or assemble its disclosure package, name a repository, pull request, merge request, issue, security advisory, or commit in a chat reply, or cite code by file and line in a spec, plan, registry entry, review finding, or PR description. |
 
 One hook comes with code-conventions: a reply that ends naming a pull
-request, merge request, or issue by number without a link is sent back once
-to be linked, which costs one more round trip. A reply with no `#` or `!`
-in front of a digit costs nothing — the launcher looks for one before it
-builds anything — and the hook fails open. `CODECONV_HOOK=off` turns it
-off.
+request, merge request, or issue by number, a security advisory, or a
+commit without a link is sent back once to be linked, which costs one more
+round trip; a hash that git in the session's directory shows is unpushed,
+or no commit at all, is let through. A reply with no `#` or `!` in front of a digit, no `GHSA-`, no
+word such as `PR` in front of a number, and no run of seven hex digits
+costs nothing — the launcher looks for one before it builds anything — and
+the hook fails open. `CODECONV_HOOK=off` turns it off.
 
 ### github-conventions
 

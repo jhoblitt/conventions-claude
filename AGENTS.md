@@ -23,10 +23,10 @@ Every rule has exactly one normative statement.
   sits at the ladder's bottom, and its own routing table; the six files
   under its `references/` own the rules that hold whatever the language or
   host is — code navigation, comments, bug reports, security-disclosure
-  packages, chat links to repositories, pull or merge requests, and issues,
-  and code citations in durable documents. A seventh, `references/hook.md`,
-  owns the contract of the plugin's Stop hook, which checks a reply against
-  the chat-links rule.
+  packages, chat links to repositories, pull or merge requests, issues,
+  security advisories, and commits, and code citations in durable
+  documents. A seventh, `references/hook.md`, owns the contract of the
+  plugin's Stop hook, which checks a reply against the chat-links rule.
 - `plugins/go-conventions/skills/go-conventions/SKILL.md` owns the one rung
   the Go canon adds to that ladder and its routing table; each file under
   its `references/` owns one area. Where a Go rule touches repository
@@ -75,7 +75,7 @@ rule, bounded by this table: a rendering carries only what its row says.
 | `plugins/*/agents/*.md`, frontmatter `description` | the agent's job in a line and how it is dispatched |
 | `plugins/*/hooks/hooks.json`, `description` | what the plugin's hooks do, when they fire, and what they cost everywhere else |
 | the SessionStart hook's `additionalContext` | the module path, the go directive, and the instruction to load the canon skill |
-| the Stop hook's block `reason` | the `#N` or `!N` of each bare mention it found, where `references/chat-links.md` is on disk, the instruction to read it and send the reply again with the mentions linked, and the way out when one of them, or all, cannot be |
+| the Stop hook's block `reason` | each bare mention it found, cut to its sigil or word and number, advisory id, or hash, where `references/chat-links.md` is on disk, the instruction to read it and send the reply again with the mentions linked, and the way out when one of them, or all, cannot be |
 | a `templates/**/*.go` file's doc comments | what the rendered file does and the contract it keeps, for a reader in the target repository who has no plugin installed |
 | `templates/CLAUDE-pointer.md` | the install line and repo facts the plugin cannot know (module path, binary name, env prefix); no rule |
 | `templates/README.md`, Development section | the commit convention, the pin/actionlint reminder, and where the linter pin lives, stated as instructions to a contributor |

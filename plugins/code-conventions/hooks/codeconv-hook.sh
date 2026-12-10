@@ -8,13 +8,18 @@
 # silence: a broken build must never hold a session's turn open.
 #
 # The hook runs every time a turn ends, so the work is ordered by what it
-# costs. stdin is read once and grepped for the shape that could possibly
-# produce output -- a `#` or `!` in front of a digit; only a payload that
+# costs. stdin is read once and grepped for a shape that could possibly
+# produce output -- a `#` or `!` in front of a digit, `GHSA-`, a word such as
+# `PR` in front of a number, a run of seven hex digits; only a payload that
 # survives that reaches a build, and only then the binary, which parses the
 # JSON properly. The grep never decides to ACT -- it only ever declines, and
-# only on a payload it can read literally. One that spells either character
-# as a \u escape falls through to the binary, so a value the grep cannot read
-# costs a build, never an answer.
+# only on a payload it can read literally. One that spells `#` or `!` as a \u
+# escape falls through to the binary, so a value the grep cannot read costs a
+# build, never an answer.
+#
+# Every payload carries the session id, a UUID, in two fields; its runs of
+# hex would let every payload through, so UUIDs are cut out first. The binary
+# never takes a UUID for a commit, so the cut cannot hide one.
 #
 # The binary's exit status is discarded and this script always exits 0. Exit 2
 # from a Stop hook is Claude Code's BLOCKING status, and 2 is what a Go panic
@@ -39,7 +44,12 @@ esac
 
 stdin=$(cat)
 
-printf '%s' "$stdin" | grep -qE '[#!][0-9]|\\u002[13]' || exit 0
+probe=$(printf '%s' "$stdin" |
+  sed -E 's/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}//g')
+# A here-string and not a pipe: under pipefail, grep -q exiting on its first
+# match can kill the writer with SIGPIPE and fail the pipeline it matched.
+grep -qE '[#!][0-9]|\\u002[13]|GHSA-|(PR|MR|[Rr]equest|[Ii]ssue) +[1-9]|[0-9a-f]{7}' <<<"$probe" ||
+  exit 0
 
 src="${CLAUDE_PLUGIN_ROOT:-}/hooks/codeconv-hook"
 [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -d "$src" ] || exit 0

@@ -92,6 +92,20 @@ test_blocks_a_bare_mention() {
   esac
 }
 
+test_blocks_an_advisory_a_worded_pr_and_a_commit() {
+  local name=blocks_an_advisory_a_worded_pr_and_a_commit
+  run_hook "$(payload false 'Fixed GHSA-3j49-9f97-2p49 in PR 19017 at e62638171e.')"
+
+  if [ "$status" -ne 0 ]; then
+    bad "$name" "exit status $status, want 0"
+    return
+  fi
+  case "$out" in
+  *'"decision":"block"'*'names GHSA-3j49-9f97-2p49, PR 19017, e62638171e without a link'*) ok "$name" ;;
+  *) bad "$name" "stdout is $out, want a block listing all three" ;;
+  esac
+}
+
 test_silent_on_a_linked_mention() {
   local name=silent_on_a_linked_mention
   run_hook "$(payload false 'Merged [#42](https://github.com/o/r/pull/42).')"
@@ -123,6 +137,27 @@ test_no_build_without_a_candidate() {
   # them may cost a build.
   if [ -n "$(find "$fresh" -type f -print -quit)" ]; then
     bad "$name" "the launcher built into $fresh for a reply with no candidate"
+    return
+  fi
+  ok "$name"
+}
+
+# Every real payload carries the session id, whose hex runs would pass the
+# pre-filter's commit clause on their own.
+test_no_build_for_a_session_id() {
+  local name=no_build_for_a_session_id fresh id=550e8400-e29b-41d4-a716-446655440000
+  fresh=$(mktemp -d "$tmp/code-conventions-fresh-XXXXXX")
+
+  status=0
+  out=$(printf '{"session_id":"%s","transcript_path":"/p/%s.jsonl","stop_hook_active":false,"last_assistant_message":"Nothing to link here."}' "$id" "$id" |
+    CLAUDE_PLUGIN_DATA="$fresh" bash "$launcher" stop) || status=$?
+
+  if [ "$status" -ne 0 ] || [ -n "$out" ]; then
+    bad "$name" "exit status $status, stdout $out; want 0 and empty"
+    return
+  fi
+  if [ -n "$(find "$fresh" -type f -print -quit)" ]; then
+    bad "$name" "the launcher built into $fresh for a payload whose only hex is a UUID"
     return
   fi
   ok "$name"
@@ -194,9 +229,11 @@ test_an_unknown_mode_is_silent() {
 }
 
 test_blocks_a_bare_mention
+test_blocks_an_advisory_a_worded_pr_and_a_commit
 test_silent_on_a_linked_mention
 test_silent_when_already_continuing
 test_no_build_without_a_candidate
+test_no_build_for_a_session_id
 test_reads_an_escaped_mention
 test_a_failing_binary_does_not_block_the_stop
 test_kill_switch_silences_the_hook
