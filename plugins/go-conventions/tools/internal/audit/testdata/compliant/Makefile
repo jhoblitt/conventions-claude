@@ -41,8 +41,9 @@ fmt: ## Apply gofmt, gofumpt, and goimports through golangci-lint
 .PHONY: fmt-check
 fmt-check: ## Fail when formatting would change a file
 	@for m in $(MODULES); do \
-	  out=$$(cd "$$m" && golangci-lint fmt --diff ./...) || exit 1; \
+	  out=$$(cd "$$m" && golangci-lint fmt --diff ./...); rc=$$?; \
 	  if [ -n "$$out" ]; then printf '%s\n' "$$out"; echo "formatting needed in $$m"; exit 1; fi; \
+	  [ "$$rc" -eq 0 ] || exit "$$rc"; \
 	done
 
 .PHONY: vet
@@ -60,8 +61,9 @@ fix: ## Apply the go fix modernizers
 .PHONY: fix-check
 fix-check: ## Fail when go fix would change a file
 	@for m in $(MODULES); do \
-	  out=$$(cd "$$m" && go fix -diff ./...) || exit 1; \
+	  out=$$(cd "$$m" && go fix -diff ./...); rc=$$?; \
 	  if [ -n "$$out" ]; then printf '%s\n' "$$out"; echo "go fix needed in $$m"; exit 1; fi; \
+	  [ "$$rc" -eq 0 ] || exit "$$rc"; \
 	done
 
 .PHONY: tidy
