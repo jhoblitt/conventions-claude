@@ -40,8 +40,9 @@ Each gate and what it tests:
 - `lint`: `golangci-lint run ./...` under the repository's `.golangci.yml`
   (`references/lint.md`); `fmt-check`: `golangci-lint fmt --diff ./...`
   prints nothing.
-- `fix-check`: `go fix -diff ./...` prints nothing. The test is output
-  emptiness, not exit status: `go fix -diff` exits 0 with a patch pending.
+- `fix-check`: `go fix -diff ./...` prints nothing. It exits 1 with a patch
+  pending, as `golangci-lint fmt --diff` does, so both recipes print the
+  output before they fail.
 - `tidy-check`: `go mod tidy -diff` is clean.
 - `generate-check`: `go generate ./...` leaves no tracked file changed
   (counterfeiter fakes, `references/testing.md`, "Test doubles").
