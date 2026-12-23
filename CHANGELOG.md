@@ -1,3 +1,17 @@
+## [1.14.1](https://github.com/jhoblitt/conventions-claude/compare/v1.14.0...v1.14.1) (2026-12-23)
+
+### Bug Fixes
+
+* **go-conventions:** print what fmt-check and fix-check found ([6216679](https://github.com/jhoblitt/conventions-claude/commit/621667952037ec1b0c6b4a6889b1b499ea16178a))
+
+### Documentation
+
+* **go-conventions:** correct what go fix -diff exits with ([46eef02](https://github.com/jhoblitt/conventions-claude/commit/46eef022768e542c32bceece7efc23f5f5dcf914))
+
+
+## What's Changed
+* fix(go-conventions): print what fmt-check and fix-check found by @jhoblitt in https://github.com/jhoblitt/conventions-claude/pull/74
+
 ## [1.14.0](https://github.com/jhoblitt/conventions-claude/compare/v1.13.0...v1.14.0) (2026-12-10)
 
 ### Features
